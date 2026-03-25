@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag and Drop</title>
+    <style>
+        #draggable {
+            width: 100px;
+            height: 100px;
+            background-color: skyblue;
+            text-align: center;
+            line-height: 100px;
+            cursor: grab;
+        }
+        #dropzone {
+            width: 200px;
+            height: 200px;
+            margin-top: 20px;
+            background-color: lightgray;
+            border: 2px dashed darkgray;
+            text-align: center;
+            line-height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div id="draggable" draggable="true">Drag me</div>
+    <div id="dropzone">Drop here</div>
+
+    <script>
+      // Get references to the draggable element and drop zone
+const draggable = document.getElementById('draggable');
+const dropzone = document.getElementById('dropzone');
+
+// Add dragstart event listener to the draggable element
+draggable.addEventListener('dragstart', (event) => {
+    // Store the ID of the draggable element
+    event.dataTransfer.setData('text/plain', event.target.id);
+    console.log('Drag started');
+});
+
+// Add dragover event listener to the drop zone
+dropzone.addEventListener('dragover', (event) => {
+    // Prevent the default behavior to allow dropping
+    event.preventDefault();
+    console.log('Dragging over drop zone');
+});
+
+// Add drop event listener to the drop zone
+dropzone.addEventListener('drop', (event) => {
+    // Prevent the default behavior
+    console.log("drop")
+    event.preventDefault();
+
+    // Get the ID of the dragged element
+    const id = event.dataTransfer.getData('text/plain');
+    const draggableElement = document.getElementById(id);
+
+    // Append the dragged element to the drop zone
+    dropzone.appendChild(draggableElement);
+
+    console.log('Element dropped');
+});
+
+    </script>
+</body>
+</html>

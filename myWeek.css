@@ -1,0 +1,119 @@
+.container{
+    display: grid;
+    grid-template-columns:  repeat(auto-fit, minmax(300px,1fr));
+    gap:20px;
+
+}
+
+.day .tasks{
+    display: grid;
+    grid-template-columns: repeat(1,100%);
+}
+
+.overlay{
+    display: none;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0,0.4);
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 9
+}
+.day>div:first-child{
+    display: flex;
+    justify-content: center;
+}
+.day-name{
+    font-weight: bold;
+    font-size: larger;
+    text-transform:capitalize;
+    margin-bottom: 20px;
+}
+
+.container .sunday{
+    background-color: #D6EFFF;
+}
+.container .monday{
+    background-color: #DFFFD6;
+}
+.container .tuesday{
+    background-color: #FFFACD;
+}
+.container .wednesday{
+    background-color: #FFE4C4;
+}
+.container .thursday{
+    background-color: #E6E6FA;
+}
+.container .friday{
+    background-color: #FFD1DC;
+}
+.container .saturday{
+    background-color: #F0F0F0;
+}
+.container .day{
+    padding: 20px;
+    height: fit-content;
+}
+.day .add-task{
+    border: none;
+    background-color: inherit;
+    margin-left: 20px;
+    position: relative;
+    transition: 0.3s;
+    margin-bottom: 15px;
+}
+.day .add-task i{
+    font-weight: bold;
+    font-size: larger;
+}
+.day .add-task:hover{
+    cursor:pointer ;
+}
+.day .add-task:hover::before{
+    display: initial;
+}
+.day .add-task::before{
+    content:"";
+    background-color: rgba(0, 0, 0, 0.1);
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    display: none;
+    z-index: 10;
+
+}
+
+.day .done-tasks{
+    display: grid;
+    grid-template-columns: repeat(1,100%);
+    display: none;
+    width: 100%;
+    border-top: 1px solid gray;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    order:1000;
+}
+.day .done-tasks span{
+    display: block;
+    font-size: small;
+    margin-top: 5px;
+}
+.task-elements{
+    display: none;
+    position:fixed;
+    width: 400px;
+    left: 50%;
+    top: 50%;
+    transform:translate(-50%,-50%);
+    z-index: 10;
+    background-color: #F8F9FA;
+    list-style: none;
+    line-height:3;
+    cursor:auto;
+}

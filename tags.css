@@ -1,0 +1,129 @@
+
+.head{
+    position: fixed;
+  
+}
+.head h1{
+    font-size: x-large;
+    display: inline-block;
+    margin: 0;
+}
+.plus{
+    padding: 3px 5px;
+    position: absolute;
+    font-size: large;
+    color: inherit;
+    right: -35px;
+    top: 50%;
+    transform: translateY(-40%);
+    background-color: inherit;
+    border-radius: 50%;
+}
+.plus:hover{
+    background-color:rgba(0, 0,0,0.1) ;
+}
+.tags{
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 25%;
+}
+.tags div{
+    font-weight: bold;
+    padding:0px 20px 0px 10px;
+    cursor: pointer;
+    margin-bottom:10px ;
+}
+.tags div span{
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: gray;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+.tags div:hover{
+    background-color: rgb(231, 231, 231);
+}
+
+.adding-tag-window{
+    color: inherit;
+    background-color:#F8F9FA;
+    width:300px;
+    height:fit-content;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 10;
+    padding: 20px;
+    line-height: 3;
+}
+.adding-tag-window h3{
+    display: inline;
+    margin-right: 10px;
+}
+.adding-tag-window input[type="text"]{
+    width:70%;
+    padding:5px 10px;
+    background-color:rgb(244, 244, 244);
+    border: none;
+    outline: none;
+    cursor:auto;
+    font-weight: bold;
+}
+.adding-tag-window h2{
+    font-size: large;
+    color:#00ccf5 ;
+    margin: -20px 0 0 0;
+}
+
+.tasksOfChosenTag{
+    max-width:50%;
+    min-width: 20%;
+    min-width: 280px;
+    margin-left: 130px;
+    margin-right: 400px;
+
+}
+.task{
+    margin-bottom: 5px;
+}
+
+.task-elements{
+    display: flex;
+    align-content: center;
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100% !important;
+    max-width: 350px;
+    min-width: 350px;
+    height: fit-content;
+    line-height: 3 !important;
+    list-style: none;
+    background-color:rgb(236, 236, 236);
+
+}
+
+button.save,button.delete{
+    bottom:50px !important;
+}
+.done-tasks{
+    display: grid;
+    grid-template-columns: repeat(1,100%);
+    display: none;
+    width: 100%;
+    border-top: 1px solid gray;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    order:1000;
+}
+.done-tasks span{
+    display: block;
+    font-size: small;
+    margin-top: -4px;
+}
+.task-elements{
+    cursor:auto;
+}

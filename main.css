@@ -1,0 +1,165 @@
+:root{
+    --text-color:#212529;
+    --second-text-color:#212529;
+    --title-color:#37a951;
+    --hover-color:#dfdfdf;
+}
+*{
+    margin: 0;
+    
+}
+body{
+    background-color:#F8F9FA;
+    color: var(--text-color);
+    font-family:"cairo",Arial, Helvetica, sans-serif;  
+    caret-color: rgb(32, 193, 56);
+}
+.container{
+    margin-top: 50px;
+    margin-left: 150px;
+    padding: 20px;
+}
+button{
+    position: absolute;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+button.save{
+    font-weight: bold;
+    padding:5px 10px;
+    bottom: 10px;
+    right: 10px;
+    transition: 0.3s;
+}
+
+button.save:hover,button.exit:hover{
+    background-color:rgb(220, 220, 220);
+}
+
+button.exit{
+    font-size: larger;
+    font-weight: normal;
+    border-radius: 50%;
+    top: 10px;
+    right: 10px;
+    padding: 4px 10px;
+    background-color: inherit;
+}
+
+button.delete{
+    padding:5px 10px;
+    position: absolute;
+    font-weight: bold;
+    bottom: 8px;
+    right: 70px;
+    transition: 0.3s;
+    background-color: inherit;
+}
+button.delete i{
+    margin-left: 5px;
+    font-size: 16px;
+}
+button.delete:hover{
+    color: red;
+}
+i.fa-solid.fa-flag{
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.task ul.task-elements li h3{
+    text-transform: capitalize;
+}
+.task>i.fa-solid.fa-tag{
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.task{
+    padding: 10px 10px 10px 37px;
+    position: relative;
+ 
+}
+.task h2{
+    font-size:medium;
+}
+.task::before{
+    content:"";
+    background-color: rgba(0, 0, 0, 0.05);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+  
+}
+.task:hover{
+    cursor: pointer;
+}
+.task:hover::before{
+    background-color: rgba(0, 0, 0, 0.1);
+}
+.task-elements .title input[type=text]{
+    width:70%;
+    padding:5px 10px;
+    background-color:rgb(244, 244, 244);
+    border: none;
+    outline: none;
+    cursor:auto;
+    font-weight: bold;
+}
+.task-elements .description textarea{
+    outline: none;
+    max-width: 90%;
+    width: 90%;
+    min-height: 135px;
+    max-height: 300px;
+    border: none;
+    line-height: 1.6;
+    background-color:rgb(244, 244, 244);
+    color: rgb(79, 79, 79);
+    font-weight: bold;
+    padding: 10px;
+}
+.task-elements h3{
+    display: inline;
+    padding:0px 20px 0 7px;
+}
+.task input[type="checkbox"] {
+    accent-color: white;
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    cursor: pointer;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    
+  }
+input{
+    cursor: pointer;
+}
+select{
+    cursor: pointer;
+    
+}
+.task .clickTask{
+    width: 100% ;
+    height:100% ;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.overlay{
+    display: none;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0,0.4);
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 9
+}

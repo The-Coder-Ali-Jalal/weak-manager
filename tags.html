@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="tags.css">
+    <link rel="stylesheet" href="main.css">
+    <title>tags</title>
+</head>
+<script> 
+    // Load sidebar content into the container
+    fetch('sidebar.html')
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById('sidebar-container').innerHTML = html;
+        });
+    </script>
+    <div id="sidebar-container"></div>
+<body>
+    <div class="container">
+        <div>
+            <div class="head"><h1>Tags</h1><button class="plus"><i class="fa-solid fa-plus"></i></button></div>
+            <div class="tags"></div>
+        </div>
+        <div class="tasksOfChosenTag"> </div>
+        <div class="overlay"></div>
+    </div>
+</body>
+
+
+
+<script type="module">
+    import {Task,Tag,getTasksFromLocal,updateData,createTaskElements,putTagsInOptions,
+        deleteTask,getTasksElementsValuesFromCode,updateTaskInfo
+    } from "/main.js"
+    let tasks=[[],[],[],[],[],[],[]];
+    let tags=[];
+    document.querySelector("button.plus").addEventListener("click",(event)=>{
+        addTag();
+    })
+    try{
+        const localInfo=getTasksFromLocal();
+        tasks=localInfo[0];
+        tags=localInfo[1];
+    }catch(err){
+        console.log(err);
+    }
+    for(let tag of tags){
+        let tagOnPage=document.createElement("div");
+        tagOnPage.className="tag";
+        tagOnPage.id=tag.name;
+        tagOnPage.innerHTML=`<span></span> ${tag.name}`;
+        tagOnPage.querySelector("span").style.backgroundColor=tag.color;
+        document.getElementsByClassName("tags")[0].appendChild(tagOnPage);
+        const tasksDiv= document.getElementsByClassName("tasksOfChosenTag")[0];
+
+        tagOnPage.addEventListener("click",event=>{
+            tasksDiv.innerHTML="";
+            for(let task of tag.tasks){
+                let htmlTask=document.createElement("div");
+                htmlTask.id=`${task.id}`;
+                htmlTask.className="task";
+                let taskElements=createTaskElements(htmlTask,task,tags);
+                taskElements.style.display="none";
+                putTagsInOptions(tags,taskElements);
+                const theFlag=htmlTask.getElementsByClassName("fa-flag")[0];
+                console.log(taskElements.querySelector("#choose-priority").value);
+                    switch (taskElements.querySelector("#choose-priority").value){
+                    case "high":theFlag.style.color="red";htmlTask.style.order="-2";break;
+                    case "medium":theFlag.style.color="orange";htmlTask.style.order="-1";break;
+                    }
+                htmlTask.querySelector("h2.header").innerHTML=taskElements.querySelector("#title").value;
+                tasksDiv.appendChild(htmlTask);
+                addEventsToTask(htmlTask,task,tag);    
+            }
+
+        })
+    }
+    function addTag(){
+        const addingTagWindow=document.createElement("div")
+        addingTagWindow.className="adding-tag-window";
+        addingTagWindow.innerHTML=
+            `<h2>Add New Tag</h2>
+            <h3>Name:</h3><input type="text" autofocus>
+            <h3>Color:</h3><input type="color">
+            <button class="save">save</button>
+            <button class="exit">x</button>`
+        document.getElementsByClassName("container")[0].appendChild(addingTagWindow);
+        document.getElementsByClassName("overlay")[0].style.display="initial";
+        addingTagWindow.querySelector("button.save").addEventListener("click",(event)=>{
+            console.log("connected")
+            saveTag();
+            exit();
+        })
+
+        addingTagWindow.querySelector("button.exit").addEventListener("click",(event)=>{
+            exit();
+        })
+    }
+    function exit(){
+        const addingTagWindow =
+        document.getElementsByClassName("adding-tag-window")[0];
+        addingTagWindow.remove();
+        document.getElementsByClassName("overlay")[0].style.display="none";
+    }
+    function saveTag(){
+        const addingTagWindow =
+        document.getElementsByClassName("adding-tag-window")[0];
+
+        let tagName= 
+        addingTagWindow
+        .querySelector("input[type='text']").value;
+
+        let tagColor=addingTagWindow.querySelector("input[type='color']").value;
+        if(tagColor==="#000000"||Boolean(tagName)===false){
+            window.alert("enter name and color")
+            return;
+        }
+        let newTag=new Tag(tagName,tagColor);
+        tags.push(newTag);
+        let tagOnPage=document.createElement("div");
+        tagOnPage.className="tag";
+        tagOnPage.id=newTag.name;
+        tagOnPage.innerHTML=`<span></span> ${newTag.name}`;
+        tagOnPage.querySelector("span").style.backgroundColor=newTag.color;
+        document.getElementsByClassName("tags")[0].appendChild(tagOnPage);
+        updateData(tasks,tags);
+    }
+    function addEventsToTask(htmlTask,task,tag){
+        let taskElements=htmlTask.getElementsByClassName("task-elements")[0];
+        htmlTask.getElementsByClassName("clickTask")[0].addEventListener("click",event=>{
+                    let allTasksElements=document.getElementsByClassName("task-elements");
+                    for(let taskEle of allTasksElements){
+                        taskEle.style.display="none";
+                    }
+                    console.log(htmlTask.id); 
+                    getTasksElementsValuesFromCode(htmlTask,task,tags);
+                    htmlTask.appendChild(taskElements);    
+                    taskElements.style.display="initial";
+                    taskElements.querySelector("button.delete").addEventListener("click",event=>{
+                        deleteTask( taskElements.querySelector("button.delete"),false,tasks,tags,tag);
+                    })
+
+                    taskElements.querySelector("button.save").addEventListener("click", event=>{
+                        saveTask(event.target,task,tag);
+                    })
+            ;})
+        }
+    function saveTask(button,task,tag){
+        updateTaskInfo(button,task.day,tasks,tags,tag);
+        updateData(tasks,tags);
+    }    
+
+</script>
+</html>

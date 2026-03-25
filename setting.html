@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="setting.css">
+    <link rel="stylesheet" href="main.css">
+    <title>setting</title>
+</head>
+<body>
+    <script> 
+        // Load sidebar content into the container
+        fetch('sidebar.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('sidebar-container').innerHTML = html;
+            });
+        </script>
+        <div id="sidebar-container"></div>
+    <div class="container">
+        <ul class="settings">
+            <li class="start-week">
+                <p>start of the week</p>
+                <select name="" id="">
+                    <option value="sunday" selected>sunday</option>
+                    <option value="monday">monday</option>
+                </select>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

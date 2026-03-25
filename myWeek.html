@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="all.min.css">
+    <link rel="stylesheet" href="myWeek.css">
+    <title>my week</title>
+    <script> 
+        // Load sidebar content into the container
+        fetch('sidebar.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('sidebar-container').innerHTML=html;
+            });
+        </script>
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+   <div class="container" >
+        <div class="day sunday">
+            <div>
+                <span class="day-name">sunday</span>
+                <button class="add-task" ><i class="fa-solid fa-plus"></i> </button>
+            </div>
+            <div class="tasks 1">
+                <div class="done-tasks"><span>done tasks:</span></div>
+            </div>   
+        </div>
+        <div class="day monday">
+            <div>
+                <span class="day-name">monday</span>
+                <button class="add-task" ><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <div class="tasks"> <div class="done-tasks"><span>done tasks:</span></div></div>
+        </div>
+
+        <div class="day tuesday">
+
+            <div>
+                <span class="day-name">tuesday</span>
+                <button class="add-task" ><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <div class="tasks"> <div class="done-tasks"><span>done tasks:</span></div></div>
+        </div>
+        <div class="day wednesday">
+            <div>
+                <span class="day-name">wednesday</span>
+                <button class="add-task" ><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <div class="tasks"> <div class="done-tasks"><span>done tasks:</span></div></div>
+        </div>
+        <div class="day thursday">
+            <div>
+                <span class="day-name">thursday</span>
+                <button class="add-task" ><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <div class="tasks"> <div class="done-tasks"><span>done tasks:</span></div></div>
+        </div>
+        <div class="day friday">
+            <div>
+                <span class="day-name">friday</span>
+                <button class="add-task" ><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <div class="tasks"> <div class="done-tasks"><span>done tasks:</span></div></div>
+        </div>
+        <div class="day saturday">
+            <div>
+                <span class="day-name">saturday</span>
+                <button class="add-task" ><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <div class="tasks"> <div class="done-tasks"><span>done tasks:</span></div></div>
+        </div>
+    </div> 
+    <div class="overlay"></div>
+</body>
+</html>
+<script src="myWeak.js" type="module"></script>

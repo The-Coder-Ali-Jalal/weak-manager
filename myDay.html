@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="myWeek.css">
+    <title>my day</title>
+</head>
+<body>
+    <script> 
+        // Load sidebar content into the container
+        fetch('sidebar.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('sidebar-container').innerHTML = html;
+            });
+        </script>
+        <div id="sidebar-container"></div>
+    <div class="container">
+        <div class="day">
+            <button class="add-task"><i class="fa-solid fa-plus"></i></button>
+            <div class="task">
+                <h2 class="header">task</h2>
+                <ul class="task-elements">
+                    <li class="description"><h3>description</h3> <textarea name="description">about</textarea></li>
+                    <li class="time"><h3>time:</h3><input type="time"></li>
+                    <li class="tag">
+                        <h3>tag:</h3>
+                         <select name="" id="choose-tag">
+                            <option value="none" selected>no tag</option>
+                         </select>   
+                    </li>
+                    <li class="priority"><h3>priority:</h3> <select>
+                        <option value="normal" selected>Normal</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</body>
+<script src="myWeak.js"></script>
+</html>
